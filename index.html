@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wanderlust Through Time — 10 Historical Places</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F5F0E6;
+    --parchment-deep: #ECE3D0;
+    --ink: #1B2A3C;
+    --brass: #B8893E;
+    --terracotta: #A8553D;
+    --sage: #7A8C6F;
+    --line: rgba(27,42,60,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,137,62,0.06), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(168,85,61,0.05), transparent 40%);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 90px 8vw 70px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.05;
+    max-width: 820px;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--brass);
+  }
+
+  .hero p {
+    margin-top: 22px;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(27,42,60,0.75);
+  }
+
+  .hero-meta {
+    margin-top: 36px;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta div {
+    font-size: 13px;
+    color: rgba(27,42,60,0.55);
+  }
+
+  .hero-meta{
+    font-size: 13px;
+    color: rgba(27,42,60,0.55);
+  }
+
+  .hero-meta strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---------- GRID SECTION ---------- */
+  .grid-section {
+    padding: 64px 8vw 100px;
+  }
+
+  .grid-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .grid-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .grid-heading span {
+    font-size: 13px;
+    color: rgba(27,42,60,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--parchment-deep);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px -12px rgba(27,42,60,0.25);
+    border-color: var(--brass);
+  }
+
+  .card-image {
+    height: 170px;
+    background-size: cover;
+    background-position: center;
+    background-color: #c9b896;
+    position: relative;
+  }
+  .card-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(27,42,60,0.35), rgba(184,137,62,0.25));
+  }
+
+  .stamp {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px dashed rgba(245,240,230,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #fff;
+    background: rgba(27,42,60,0.45);
+    backdrop-filter: blur(2px);
+    transform: rotate(-8deg);
+  }
+
+  .card-body {
+    padding: 20px 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-region {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: rgba(27,42,60,0.65);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .card-footer {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .card-footer .arrow {
+    transition: transform 0.2s ease;
+    color: var(--brass);
+  }
+
+  .card:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .card-footer .era {
+    color: rgba(27,42,60,0.45);
+    font-weight: 400;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 8vw;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(27,42,60,0.5);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 6vw 50px; }
+    .grid-section { padding: 48px 6vw 70px; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-eyebrow">IMS561 — Group Field Project</div>
+    <h1>Ten places that <em>refused</em><br>to be forgotten.</h1>
+    <p>A journey across centuries and continents — from temples carved by hand to walls built to keep empires apart. Choose a destination below to begin exploring.</p>
+    <div class="hero-meta">
+      <div><strong>10</strong>Destinations</div>
+      <div><strong>6</strong>Continents</div>
+      <div><strong>3,000+</strong>Years of history</div>
+    </div>
+  </section>
+
+  <section class="grid-section">
+    <div class="grid-heading">
+      <h2>Choose your destination</h2>
+      <span>Click any stamp to explore</span>
+    </div>
+
+    <div class="card-grid">
+
+      <a class="card" href="place1.html" target="content">
+        <div class="card-image" style="background-image:url('images/giza.jpg')">
+          <div class="stamp">01</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Egypt</div>
+          <h3>The Great Pyramid of Giza</h3>
+          <p>The last standing wonder of the ancient world, built over 4,500 years ago.</p>
+          <div class="card-footer"><span class="era">c. 2560 BCE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place2.html" target="content">
+        <div class="card-image" style="background-image:url('images/greatwall.jpg')">
+          <div class="stamp">02</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">China</div>
+          <h3>The Great Wall</h3>
+          <p>A defensive line stretching thousands of kilometres across northern China.</p>
+          <div class="card-footer"><span class="era">c. 7th century BCE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place3.html" target="content">
+        <div class="card-image" style="background-image:url('images/angkorwat.jpg')">
+          <div class="stamp">03</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Cambodia</div>
+          <h3>Angkor Wat</h3>
+          <p>The largest religious monument in the world, hidden within the jungle.</p>
+          <div class="card-footer"><span class="era">12th century CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place4.html" target="content">
+        <div class="card-image" style="background-image:url('images/machupicchu.jpg')">
+          <div class="stamp">04</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Peru</div>
+          <h3>Machu Picchu</h3>
+          <p>A citadel built among the clouds, lost for centuries in the Andes.</p>
+          <div class="card-footer"><span class="era">15th century CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place5.html" target="content">
+        <div class="card-image" style="background-image:url('images/colosseum.jpg')">
+          <div class="stamp">05</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Italy</div>
+          <h3>The Colosseum</h3>
+          <p>Rome's grand amphitheatre, once home to gladiators and emperors.</p>
+          <div class="card-footer"><span class="era">80 CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place6.html" target="content">
+        <div class="card-image" style="background-image:url('images/petra.jpg')">
+          <div class="stamp">06</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Jordan</div>
+          <h3>Petra</h3>
+          <p>A rose-red city carved directly into desert sandstone cliffs.</p>
+          <div class="card-footer"><span class="era">c. 312 BCE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place7.html" target="content">
+        <div class="card-image" style="background-image:url('images/tajmahal.jpg')">
+          <div class="stamp">07</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">India</div>
+          <h3>The Taj Mahal</h3>
+          <p>An ivory-white mausoleum built as an enduring symbol of love.</p>
+          <div class="card-footer"><span class="era">1632 CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place8.html" target="content">
+        <div class="card-image" style="background-image:url('images/acropolis.jpg')">
+          <div class="stamp">08</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Greece</div>
+          <h3>The Acropolis</h3>
+          <p>The birthplace of democracy, crowned by the timeless Parthenon.</p>
+          <div class="card-footer"><span class="era">5th century BCE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place9.html" target="content">
+        <div class="card-image" style="background-image:url('images/chichenitza.jpg')">
+          <div class="stamp">09</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Mexico</div>
+          <h3>Chichén Itzá</h3>
+          <p>A Maya city where astronomy, architecture, and myth converge.</p>
+          <div class="card-footer"><span class="era">600 CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="place10.html" target="content">
+        <div class="card-image" style="background-image:url('images/afamosa.jpg')">
+          <div class="stamp">10</div>
+        </div>
+        <div class="card-body">
+          <div class="card-region">Malaysia</div>
+          <h3>A Famosa, Melaka</h3>
+          <p>The last remains of a Portuguese fortress guarding the Straits.</p>
+          <div class="card-footer"><span class="era">1512 CE</span><span class="arrow">Explore →</span></div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Group Project — IMS561 Web Design &amp; Development</span>
+    <span>Universiti Teknologi MARA, Shah Alam</span>
+  </footer>
+
+</body>
+</html>
